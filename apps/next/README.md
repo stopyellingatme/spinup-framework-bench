@@ -23,7 +23,7 @@ The image entrypoint takes two commands. `serve` (the default) starts the server
 
 - `next.config.ts` adds `output: "standalone"` and `compress: false`.
 - The skeleton page, its CSS, the fonts, and the `public/` files are removed. The app has no pages.
-- `cluster.cjs` runs one process when `WEB_CONCURRENCY` is 1. For a larger value it forks the workers with the Node cluster module and the policy `none`. This is a custom topology. Next.js has no built-in cluster mode.
+- `cluster.cjs` runs one process when `WEB_CONCURRENCY` is 1. For a larger value it forks the workers with the Node cluster module and its default policy (round robin on Linux). This is a custom topology. Next.js has no built-in cluster mode.
 - Better Auth uses argon2id (`m=65536`, `t=3`, `p=4`) through `@node-rs/argon2` for Table 1. `PASSWORD_HASHER=default` gives the Better Auth default, scrypt, for Table 2.
 - Better Auth uses serial integer ids (`advanced.database.generateId: "serial"`), so `notes.user_id` is a bigint.
 - `AUTH_RATE_LIMIT=off` turns off the Better Auth rate limit for the seed and for W3.
