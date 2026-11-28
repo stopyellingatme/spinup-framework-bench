@@ -1,0 +1,47 @@
+{
+  "framework": "next",
+  "schema": "framework",
+  "protocol": "prepared",
+  "table": "notes",
+  "columns": {
+    "user": "user_id",
+    "title": "title",
+    "body": "body",
+    "created": "created_at",
+    "updated": "updated_at"
+  },
+  "cookie_name": "better-auth.session_token",
+  "healthz_path": "/healthz",
+  "list_path": "/api/notes?limit=50",
+  "email_pattern": "user{n:03d}@bench.example",
+  "password": "bench-password-1",
+  "signup": {
+    "method": "POST",
+    "path": "/api/auth/sign-up/email",
+    "body": {
+      "name": "user {n}",
+      "email": "{email}",
+      "password": "{password}"
+    },
+    "ok_status": [
+      200
+    ]
+  },
+  "signin": {
+    "method": "POST",
+    "path": "/api/auth/sign-in/email",
+    "body": {
+      "email": "{email}",
+      "password": "{password}"
+    },
+    "ok_status": [
+      200
+    ],
+    "user_id_path": "user.id"
+  },
+  "app_role": null,
+  "seed_env": {
+    "AUTH_RATE_LIMIT": "off"
+  },
+  "notes": "Better Auth routes keep their default paths (/api/auth/sign-up/email and /api/auth/sign-in/email). The sign-up of Better Auth needs a name, so the sign-up body adds name. The rate limit of Better Auth is on in production, so the seed turns it off. The migrate command applies the Drizzle migrations, which create the Better Auth tables and notes. node-postgres sends queries with parameters in the extended protocol with unnamed statements, so the protocol is prepared. The list answer is {items}."
+}
