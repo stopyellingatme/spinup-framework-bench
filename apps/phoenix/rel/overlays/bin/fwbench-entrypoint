@@ -1,0 +1,10 @@
+#!/bin/sh
+# The entrypoint of the benchmark image.
+#   serve:   start the release with the Bandit server (the default command)
+#   migrate: run the Ecto migrations of the release
+set -eu
+case "${1:-serve}" in
+  serve) exec /app/bin/server ;;
+  migrate) exec /app/bin/migrate ;;
+  *) exec "$@" ;;
+esac

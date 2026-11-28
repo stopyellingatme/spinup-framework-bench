@@ -1,0 +1,44 @@
+{
+  "framework": "phoenix",
+  "schema": "framework",
+  "protocol": "prepared",
+  "table": "notes",
+  "columns": {
+    "user": "user_id",
+    "title": "title",
+    "body": "body",
+    "created": "created_at",
+    "updated": "updated_at"
+  },
+  "cookie_name": "_bench_app_key",
+  "healthz_path": "/healthz",
+  "list_path": "/api/notes?limit=50",
+  "email_pattern": "user{n:03d}@bench.example",
+  "password": "bench-password-1",
+  "signup": {
+    "method": "POST",
+    "path": "/api/auth/register",
+    "body": {
+      "email": "{email}",
+      "password": "{password}"
+    },
+    "ok_status": [
+      201
+    ]
+  },
+  "signin": {
+    "method": "POST",
+    "path": "/api/auth/login",
+    "body": {
+      "email": "{email}",
+      "password": "{password}"
+    },
+    "ok_status": [
+      200
+    ],
+    "user_id_path": "user.id"
+  },
+  "app_role": null,
+  "seed_env": {},
+  "notes": "Phoenix has no sign-in rate limit, so seed_env is empty. The migration command (bin/migrate) creates the users, users_tokens, and notes tables. The cookie _bench_app_key is the signed Plug cookie session. It holds the session token of phx.gen.auth, and the token row is in users_tokens. Postgrex uses named prepared statements, so the protocol is prepared."
+}
