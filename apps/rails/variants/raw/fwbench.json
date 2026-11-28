@@ -23,7 +23,7 @@
   },
   "mapping": "mapping.json",
   "seed_from": "rails",
-  "session_lifetime_s": 631138519,
+  "session_lifetime_s": 631152000,
   "port": 3000,
   "cmd": [],
   "migrate": [
@@ -73,22 +73,6 @@
         "knobs": {
           "RAILS_MAX_THREADS": "16"
         }
-      },
-      {
-        "id": "t5-arena2",
-        "connections": 5,
-        "knobs": {
-          "RAILS_MAX_THREADS": "5",
-          "MALLOC_ARENA_MAX": "2"
-        }
-      },
-      {
-        "id": "t5-nojit",
-        "connections": 5,
-        "knobs": {
-          "RAILS_MAX_THREADS": "5",
-          "RUBY_YJIT_ENABLE": "0"
-        }
       }
     ],
     "2": [
@@ -114,11 +98,11 @@
         }
       },
       {
-        "id": "t5-arena2",
+        "id": "t5-narenas2",
         "connections": 10,
         "knobs": {
           "RAILS_MAX_THREADS": "5",
-          "MALLOC_ARENA_MAX": "2"
+          "MALLOC_CONF": "narenas:2"
         }
       }
     ]
