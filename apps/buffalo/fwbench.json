@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "id": "buffalo",
+  "name": "Buffalo 1.1.4 (API mode, Pop 6.4.1)",
+  "tier": 2,
+  "family": "go",
+  "data_path": "idiomatic",
+  "data_path_note": "Pop ORM (query builder, sqlx scan, pgx stdlib driver)",
+  "variant": null,
+  "reference": false,
+  "workloads": [
+    "W1",
+    "W2",
+    "W3"
+  ],
+  "version": {
+    "value": "Buffalo v1.1.4, Buffalo CLI v0.18.14, Pop v6.4.1, buffalo-auth v1.5.0, buffalo-pop v3.0.7, Go 1.27.4",
+    "source": "https://api.github.com/repos/gobuffalo/buffalo/releases?per_page=5"
+  },
+  "image": {
+    "ref": "fwbench-app-buffalo:1",
+    "binary": "/app"
+  },
+  "mapping": "mapping.json",
+  "seed_from": null,
+  "session_lifetime_s": 2592000,
+  "port": 3000,
+  "cmd": [],
+  "migrate": [
+    "migrate"
+  ],
+  "env": {
+    "DATABASE_URL": "{database_url}",
+    "PORT": "{port}",
+    "GO_ENV": "production",
+    "LOG_LEVEL": "warn",
+    "SESSION_SECRET": "fwbench-buffalo-fixed-session-secret-0123456789abcdef",
+    "PASSWORD_HASH": "argon2id",
+    "NOTES_DATA_PATH": "pop"
+  },
+  "workers": {
+    "1": {
+      "GOMAXPROCS": "1"
+    },
+    "2": {
+      "GOMAXPROCS": "2"
+    }
+  },
+  "knobs": {
+    "DATABASE_POOL": "16",
+    "DATABASE_IDLE_POOL": "16"
+  },
+  "connections": 16,
+  "sweep": {
+    "1": [
+      {
+        "id": "c4",
+        "connections": 4,
+        "knobs": {
+          "DATABASE_POOL": "4",
+          "DATABASE_IDLE_POOL": "4"
+        }
+      },
+      {
+        "id": "c8",
+        "connections": 8,
+        "knobs": {
+          "DATABASE_POOL": "8",
+          "DATABASE_IDLE_POOL": "8"
+        }
+      },
+      {
+        "id": "c16",
+        "connections": 16,
+        "knobs": {
+          "DATABASE_POOL": "16",
+          "DATABASE_IDLE_POOL": "16"
+        }
+      },
+      {
+        "id": "c32",
+        "connections": 32,
+        "knobs": {
+          "DATABASE_POOL": "32",
+          "DATABASE_IDLE_POOL": "32"
+        }
+      },
+      {
+        "id": "c40",
+        "connections": 40,
+        "knobs": {
+          "DATABASE_POOL": "40",
+          "DATABASE_IDLE_POOL": "40"
+        }
+      },
+      {
+        "id": "c16-idle2",
+        "connections": 16,
+        "knobs": {
+          "DATABASE_POOL": "16",
+          "DATABASE_IDLE_POOL": "2"
+        }
+      }
+    ],
+    "2": [
+      {
+        "id": "c8",
+        "connections": 8,
+        "knobs": {
+          "DATABASE_POOL": "8",
+          "DATABASE_IDLE_POOL": "8"
+        }
+      },
+      {
+        "id": "c16",
+        "connections": 16,
+        "knobs": {
+          "DATABASE_POOL": "16",
+          "DATABASE_IDLE_POOL": "16"
+        }
+      },
+      {
+        "id": "c24",
+        "connections": 24,
+        "knobs": {
+          "DATABASE_POOL": "24",
+          "DATABASE_IDLE_POOL": "24"
+        }
+      },
+      {
+        "id": "c32",
+        "connections": 32,
+        "knobs": {
+          "DATABASE_POOL": "32",
+          "DATABASE_IDLE_POOL": "32"
+        }
+      },
+      {
+        "id": "c40",
+        "connections": 40,
+        "knobs": {
+          "DATABASE_POOL": "40",
+          "DATABASE_IDLE_POOL": "40"
+        }
+      },
+      {
+        "id": "c24-idle2",
+        "connections": 24,
+        "knobs": {
+          "DATABASE_POOL": "24",
+          "DATABASE_IDLE_POOL": "2"
+        }
+      }
+    ]
+  },
+  "winner": null,
+  "prewarm": [
+    "notes",
+    "users"
+  ],
+  "labels": [
+    "Cookie session"
+  ],
+  "hash": {
+    "library": "golang.org/x/crypto/argon2 (Table 1). Table 2: golang.org/x/crypto/bcrypt",
+    "backend": "pure Go on linux/arm64",
+    "params": "argon2id m=65536 t=3 p=4 (Table 1). Table 2: PASSWORD_HASH=bcrypt gives bcrypt cost 10 (bcrypt.DefaultCost, the default of buffalo-auth)"
+  },
+  "middleware": "RequestLogger (built in), cors PreWare, forcessl (redirect off), contenttype.Set, popmw.Transaction, SetCurrentUser, Authorize (the last three skip /healthz)",
+  "config_sheet": "CONFIG.md",
+  "verified": false
+}
