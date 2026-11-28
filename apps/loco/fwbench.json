@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "id": "loco",
+  "name": "Loco 1.3.1 (axum, SeaORM 2.0)",
+  "tier": 2,
+  "family": "rust",
+  "data_path": "idiomatic",
+  "data_path_note": "SeaORM 2.0.4 entity query (sqlx-postgres 0.9.1)",
+  "variant": null,
+  "reference": false,
+  "workloads": [
+    "W1",
+    "W2",
+    "W3"
+  ],
+  "version": {
+    "value": "loco-rs 1.3.1, loco CLI 1.3.1, sea-orm 2.0.4, sqlx 0.9.1, axum 0.8.9, tokio 1.54.1, argon2 0.5.3, Rust 1.100.0",
+    "source": "https://crates.io/api/v1/crates/loco-rs"
+  },
+  "image": {
+    "ref": "fwbench-app-loco:1",
+    "binary": "/usr/app/bench_loco-cli"
+  },
+  "mapping": "mapping.json",
+  "seed_from": null,
+  "session_lifetime_s": 604800,
+  "port": 5150,
+  "cmd": [],
+  "migrate": [
+    "db",
+    "migrate"
+  ],
+  "env": {
+    "DATABASE_URL": "{database_url}",
+    "PORT": "{port}",
+    "LOCO_ENV": "production",
+    "LOG_LEVEL": "warn",
+    "HOST": "http://localhost",
+    "SESSION_SECRET": "fwbench-loco-fixed-session-secret-0123456789abcdef-0123456789abcdef",
+    "JWT_SECRET": "fwbench-loco-fixed-jwt-secret-0123456789",
+    "PASSWORD_HASH": "argon2id",
+    "NOTES_DATA_PATH": "seaorm"
+  },
+  "workers": {
+    "1": {
+      "TOKIO_WORKER_THREADS": "1"
+    },
+    "2": {
+      "TOKIO_WORKER_THREADS": "2"
+    }
+  },
+  "knobs": {
+    "DB_MAX_CONNECTIONS": "10",
+    "DB_MIN_CONNECTIONS": "1"
+  },
+  "connections": 10,
+  "sweep": {
+    "1": [
+      {
+        "id": "c4",
+        "connections": 4,
+        "knobs": {
+          "DB_MAX_CONNECTIONS": "4",
+          "DB_MIN_CONNECTIONS": "1"
+        }
+      },
+      {
+        "id": "c10",
+        "connections": 10,
+        "knobs": {
+          "DB_MAX_CONNECTIONS": "10",
+          "DB_MIN_CONNECTIONS": "1"
+        }
+      },
+      {
+        "id": "c16",
+        "connections": 16,
+        "knobs": {
+          "DB_MAX_CONNECTIONS": "16",
+          "DB_MIN_CONNECTIONS": "1"
+        }
+      },
+      {
+        "id": "c32",
+        "connections": 32,
+        "knobs": {
+          "DB_MAX_CONNECTIONS": "32",
+          "DB_MIN_CONNECTIONS": "1"
+        }
+      },
+      {
+        "id": "c40",
+        "connections": 40,
+        "knobs": {
+          "DB_MAX_CONNECTIONS": "40",
+          "DB_MIN_CONNECTIONS": "1"
+        }
+      },
+      {
+        "id": "c10-min10",
+        "connections": 10,
+        "knobs": {
+          "DB_MAX_CONNECTIONS": "10",
+          "DB_MIN_CONNECTIONS": "10"
+        }
+      }
+    ],
+    "2": [
+      {
+        "id": "c8",
+        "connections": 8,
+        "knobs": {
+          "DB_MAX_CONNECTIONS": "8",
+          "DB_MIN_CONNECTIONS": "1"
+        }
+      },
+      {
+        "id": "c10",
+        "connections": 10,
+        "knobs": {
+          "DB_MAX_CONNECTIONS": "10",
+          "DB_MIN_CONNECTIONS": "1"
+        }
+      },
+      {
+        "id": "c16",
+        "connections": 16,
+        "knobs": {
+          "DB_MAX_CONNECTIONS": "16",
+          "DB_MIN_CONNECTIONS": "1"
+        }
+      },
+      {
+        "id": "c24",
+        "connections": 24,
+        "knobs": {
+          "DB_MAX_CONNECTIONS": "24",
+          "DB_MIN_CONNECTIONS": "1"
+        }
+      },
+      {
+        "id": "c40",
+        "connections": 40,
+        "knobs": {
+          "DB_MAX_CONNECTIONS": "40",
+          "DB_MIN_CONNECTIONS": "1"
+        }
+      },
+      {
+        "id": "c16-min16",
+        "connections": 16,
+        "knobs": {
+          "DB_MAX_CONNECTIONS": "16",
+          "DB_MIN_CONNECTIONS": "16"
+        }
+      }
+    ]
+  },
+  "winner": null,
+  "prewarm": [
+    "notes",
+    "loco_sessions",
+    "users"
+  ],
+  "labels": [
+    "Session sign-in wired by hand"
+  ],
+  "hash": {
+    "library": "argon2 0.5.3 (RustCrypto), through password-hash 0.5.0",
+    "backend": "pure Rust on linux/arm64, one thread for each hash",
+    "params": "argon2id m=65536 t=3 p=4 (Table 1). Table 2: PASSWORD_HASH=loco gives loco_rs::hash::hash_password, argon2id with Params::default() m=19456 t=2 p=1"
+  },
+  "middleware": "limit_payload, auth_session, catch_panic, etag, request_id, powered_by (logger off; cors, remote_ip, compression, timeout, static_assets, secure_headers, fallback off by default in production)",
+  "config_sheet": "CONFIG.md",
+  "verified": false
+}

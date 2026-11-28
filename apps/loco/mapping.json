@@ -1,0 +1,44 @@
+{
+  "framework": "loco",
+  "schema": "framework",
+  "protocol": "prepared",
+  "table": "notes",
+  "columns": {
+    "user": "user_id",
+    "title": "title",
+    "body": "body",
+    "created": "created_at",
+    "updated": "updated_at"
+  },
+  "cookie_name": "loco_session",
+  "healthz_path": "/_health",
+  "list_path": "/api/notes?limit=50",
+  "email_pattern": "user{n:03d}@bench.example",
+  "password": "bench-password-1",
+  "signup": {
+    "method": "POST",
+    "path": "/api/auth/register",
+    "body": {
+      "email": "{email}",
+      "password": "{password}"
+    },
+    "ok_status": [
+      200
+    ]
+  },
+  "signin": {
+    "method": "POST",
+    "path": "/api/auth/login",
+    "body": {
+      "email": "{email}",
+      "password": "{password}"
+    },
+    "ok_status": [
+      200
+    ],
+    "user_id_path": "user.id"
+  },
+  "app_role": null,
+  "seed_env": {},
+  "notes": "The app has no rate limit, so seed_env is empty. The SeaORM migration (db migrate) creates users and notes. The session store creates loco_sessions on first use, during the seed. The session id is signed with SESSION_SECRET, so the seed and the measured container share it. The list answer is {items}."
+}
