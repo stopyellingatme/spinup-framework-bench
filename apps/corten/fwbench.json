@@ -34,7 +34,8 @@
   "env": {
     "DATABASE_URL": "{database_url}",
     "PORT": "{port}",
-    "HOST": "0.0.0.0"
+    "HOST": "0.0.0.0",
+    "HOSTS": "fwbench-app"
   },
   "workers": {
     "1": {
