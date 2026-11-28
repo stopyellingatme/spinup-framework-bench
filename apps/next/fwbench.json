@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "id": "next",
+  "name": "Next.js 16.4.6 (standalone server.js, Node.js 24)",
+  "tier": 2,
+  "family": "js",
+  "data_path": "idiomatic",
+  "data_path_note": "Drizzle ORM 0.45.4 on node-postgres 8.23.1 (NOTES_DATA_PATH=raw gives the raw SQL row)",
+  "variant": null,
+  "reference": false,
+  "workloads": ["W1", "W2", "W3"],
+  "version": {
+    "value": "next 16.4.6, better-auth 1.7.29, drizzle-orm 0.45.4, pg 8.23.1, @node-rs/argon2 2.2.2, react 19.3.0, Node.js 24.22.3",
+    "source": "https://registry.npmjs.org/next"
+  },
+  "image": {"ref": "fwbench-app-next:1", "binary": "/usr/local/bin/node"},
+  "mapping": "mapping.json",
+  "seed_from": null,
+  "session_lifetime_s": 604800,
+  "port": 3000,
+  "cmd": ["serve"],
+  "migrate": ["migrate"],
+  "env": {
+    "DATABASE_URL": "{database_url}",
+    "PORT": "{port}",
+    "BETTER_AUTH_SECRET": "fwbench-fixed-better-auth-secret-not-for-production-0123456789",
+    "BETTER_AUTH_URL": "http://localhost:{port}",
+    "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY": "ZndiZW5jaC1maXhlZC1zZXJ2ZXItYWN0aW9ucy1rZXk=",
+    "PASSWORD_HASHER": "argon2"
+  },
+  "workers": {
+    "1": {"WEB_CONCURRENCY": "1"},
+    "2": {"WEB_CONCURRENCY": "2"}
+  },
+  "knobs": {"DATABASE_POOL_MAX": "10", "UV_THREADPOOL_SIZE": "4"},
+  "connections": 10,
+  "sweep": {
+    "1": [
+      {"id": "p10", "connections": 10, "knobs": {"DATABASE_POOL_MAX": "10", "UV_THREADPOOL_SIZE": "4"}},
+      {"id": "p5", "connections": 5, "knobs": {"DATABASE_POOL_MAX": "5", "UV_THREADPOOL_SIZE": "4"}},
+      {"id": "p20", "connections": 20, "knobs": {"DATABASE_POOL_MAX": "20", "UV_THREADPOOL_SIZE": "4"}},
+      {"id": "p40", "connections": 40, "knobs": {"DATABASE_POOL_MAX": "40", "UV_THREADPOOL_SIZE": "4"}},
+      {"id": "p10-heap1536", "connections": 10, "knobs": {"DATABASE_POOL_MAX": "10", "UV_THREADPOOL_SIZE": "4", "NODE_OPTIONS": "--max-old-space-size=1536"}},
+      {"id": "p10-uv8", "connections": 10, "knobs": {"DATABASE_POOL_MAX": "10", "UV_THREADPOOL_SIZE": "8"}}
+    ],
+    "2": [
+      {"id": "p10", "connections": 20, "knobs": {"DATABASE_POOL_MAX": "10", "UV_THREADPOOL_SIZE": "4"}},
+      {"id": "p5", "connections": 10, "knobs": {"DATABASE_POOL_MAX": "5", "UV_THREADPOOL_SIZE": "4"}},
+      {"id": "p20", "connections": 40, "knobs": {"DATABASE_POOL_MAX": "20", "UV_THREADPOOL_SIZE": "4"}},
+      {"id": "p10-heap768", "connections": 20, "knobs": {"DATABASE_POOL_MAX": "10", "UV_THREADPOOL_SIZE": "4", "NODE_OPTIONS": "--max-old-space-size=768"}},
+      {"id": "p10-uv8", "connections": 20, "knobs": {"DATABASE_POOL_MAX": "10", "UV_THREADPOOL_SIZE": "8"}},
+      {"id": "w3-p10", "connections": 30, "knobs": {"DATABASE_POOL_MAX": "10", "UV_THREADPOOL_SIZE": "4", "WEB_CONCURRENCY": "3"}}
+    ]
+  },
+  "winner": null,
+  "prewarm": ["notes", "session", "user"],
+  "labels": ["custom topology"],
+  "hash": {
+    "library": "@node-rs/argon2 2.2.2 (through the password.hash and password.verify options of Better Auth)",
+    "backend": "the Rust argon2 crate in the prebuilt NAPI-RS binary @node-rs/argon2-linux-arm64-gnu",
+    "params": "argon2id m=65536 t=3 p=4 (Table 1). Table 2: PASSWORD_HASHER=default gives the Better Auth default, scrypt (N=16384, r=16, p=1, dkLen=64)"
+  },
+  "middleware": "none. The app has no proxy.ts (the Next.js 16 name of middleware.ts). The standalone server runs its default request handling (routing, the Vary header, no compression). Better Auth runs on /api/auth/* and in the getSession call of the list route",
+  "config_sheet": "CONFIG.md",
+  "verified": false
+}
