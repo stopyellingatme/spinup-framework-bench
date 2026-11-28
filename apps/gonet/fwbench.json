@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "gonet",
+  "name": "Go control (net/http and pgx)",
+  "tier": 2,
+  "family": "go",
+  "data_path": "raw",
+  "data_path_note": "hand-written SQL with pgx v5 (the control is a raw SQL row by design)",
+  "variant": null,
+  "reference": false,
+  "workloads": ["W1", "W2", "W3"],
+  "version": {"value": "go1.27.4 net/http, pgx v5.13.0, golang.org/x/crypto v0.59.0", "source": "https://go.dev/dl/"},
+  "image": {"ref": "fwbench-app-gonet:1", "binary": "/app"},
+  "mapping": "mapping.json",
+  "seed_from": null,
+  "session_lifetime_s": 604800,
+  "port": 8080,
+  "cmd": ["serve"],
+  "migrate": ["migrate"],
+  "env": {"DATABASE_URL": "{database_url}", "PORT": "{port}"},
+  "workers": {"1": {"GOMAXPROCS": "1"}, "2": {"GOMAXPROCS": "2"}},
+  "knobs": {"DATABASE_MAX_CONNS": "16", "GOGC": "100", "GOMEMLIMIT": "off"},
+  "connections": 16,
+  "sweep": {
+    "1": [
+      {"id": "c4", "connections": 4, "knobs": {"DATABASE_MAX_CONNS": "4"}},
+      {"id": "c8", "connections": 8, "knobs": {"DATABASE_MAX_CONNS": "8"}},
+      {"id": "c16", "connections": 16, "knobs": {"DATABASE_MAX_CONNS": "16"}},
+      {"id": "c32", "connections": 32, "knobs": {"DATABASE_MAX_CONNS": "32"}},
+      {"id": "c40", "connections": 40, "knobs": {"DATABASE_MAX_CONNS": "40"}},
+      {"id": "c16-gogc200", "connections": 16, "knobs": {"DATABASE_MAX_CONNS": "16", "GOGC": "200"}}
+    ],
+    "2": [
+      {"id": "c8", "connections": 8, "knobs": {"DATABASE_MAX_CONNS": "8"}},
+      {"id": "c16", "connections": 16, "knobs": {"DATABASE_MAX_CONNS": "16"}},
+      {"id": "c24", "connections": 24, "knobs": {"DATABASE_MAX_CONNS": "24"}},
+      {"id": "c32", "connections": 32, "knobs": {"DATABASE_MAX_CONNS": "32"}},
+      {"id": "c40", "connections": 40, "knobs": {"DATABASE_MAX_CONNS": "40"}},
+      {"id": "c24-gogc200", "connections": 24, "knobs": {"DATABASE_MAX_CONNS": "24", "GOGC": "200"}}
+    ]
+  },
+  "winner": null,
+  "prewarm": ["notes", "sessions", "users"],
+  "labels": ["Control (hand-written)"],
+  "hash": {"library": "golang.org/x/crypto/argon2 v0.59.0", "backend": "pure Go (assembly paths differ by architecture)", "params": "argon2id m=65536 t=3 p=4"},
+  "middleware": "none (net/http ServeMux with method patterns, ReadHeaderTimeout 10s, IdleTimeout 120s)",
+  "config_sheet": "CONFIG.md",
+  "verified": false
+}
