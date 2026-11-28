@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "id": "corten",
+  "name": "Corten 0.3.0 (hand-written, sqlx 0.9)",
+  "tier": 2,
+  "family": "rust",
+  "data_path": "idiomatic",
+  "data_path_note": "sqlx 0.9.1 (query_as with FromRow on a PgPool; Corten has no data layer, and its guide names sqlx)",
+  "variant": null,
+  "reference": false,
+  "workloads": [
+    "W1",
+    "W2",
+    "W3"
+  ],
+  "version": {
+    "value": "corten-run 0.3.0, sqlx 0.9.1, tokio 1.54.1, hyper 1.13.0, argon2 0.6.0, rustc 1.100.0",
+    "source": "https://github.com/corten-run/corten/releases/tag/v0.3.0"
+  },
+  "image": {
+    "ref": "fwbench-app-corten:1",
+    "binary": "/app/server"
+  },
+  "mapping": "mapping.json",
+  "seed_from": null,
+  "session_lifetime_s": 604800,
+  "port": 8080,
+  "cmd": [
+    "serve"
+  ],
+  "migrate": [
+    "migrate"
+  ],
+  "env": {
+    "DATABASE_URL": "{database_url}",
+    "PORT": "{port}",
+    "HOST": "0.0.0.0"
+  },
+  "workers": {
+    "1": {
+      "TOKIO_WORKER_THREADS": "1"
+    },
+    "2": {
+      "TOKIO_WORKER_THREADS": "2"
+    }
+  },
+  "knobs": {
+    "DATABASE_MAX_CONNS": "10"
+  },
+  "connections": 10,
+  "sweep": {
+    "1": [
+      {
+        "id": "c4",
+        "connections": 4,
+        "knobs": {
+          "DATABASE_MAX_CONNS": "4"
+        }
+      },
+      {
+        "id": "c8",
+        "connections": 8,
+        "knobs": {
+          "DATABASE_MAX_CONNS": "8"
+        }
+      },
+      {
+        "id": "c10",
+        "connections": 10,
+        "knobs": {
+          "DATABASE_MAX_CONNS": "10"
+        }
+      },
+      {
+        "id": "c16",
+        "connections": 16,
+        "knobs": {
+          "DATABASE_MAX_CONNS": "16"
+        }
+      },
+      {
+        "id": "c32",
+        "connections": 32,
+        "knobs": {
+          "DATABASE_MAX_CONNS": "32"
+        }
+      },
+      {
+        "id": "c40",
+        "connections": 40,
+        "knobs": {
+          "DATABASE_MAX_CONNS": "40"
+        }
+      }
+    ],
+    "2": [
+      {
+        "id": "c8",
+        "connections": 8,
+        "knobs": {
+          "DATABASE_MAX_CONNS": "8"
+        }
+      },
+      {
+        "id": "c10",
+        "connections": 10,
+        "knobs": {
+          "DATABASE_MAX_CONNS": "10"
+        }
+      },
+      {
+        "id": "c16",
+        "connections": 16,
+        "knobs": {
+          "DATABASE_MAX_CONNS": "16"
+        }
+      },
+      {
+        "id": "c24",
+        "connections": 24,
+        "knobs": {
+          "DATABASE_MAX_CONNS": "24"
+        }
+      },
+      {
+        "id": "c32",
+        "connections": 32,
+        "knobs": {
+          "DATABASE_MAX_CONNS": "32"
+        }
+      },
+      {
+        "id": "c40",
+        "connections": 40,
+        "knobs": {
+          "DATABASE_MAX_CONNS": "40"
+        }
+      }
+    ]
+  },
+  "winner": null,
+  "prewarm": [
+    "notes",
+    "sessions",
+    "users"
+  ],
+  "labels": [
+    "Reference (hand-written)"
+  ],
+  "hash": {
+    "library": "argon2 0.6.0 (RustCrypto)",
+    "backend": "pure Rust, no parallel feature: the 4 lanes run one after the other on one blocking thread of tokio",
+    "params": "argon2id m=65536 t=3 p=4, 16-byte salt, 32-byte key"
+  },
+  "middleware": "the defaults of corten::serve: host check, cross-site check, security headers, compression (identity for the load), the API JSON error layer. No access log",
+  "config_sheet": "CONFIG.md",
+  "verified": false
+}

@@ -1,0 +1,21 @@
+[package]
+name = "fwbench-corten"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# The app is a hand-written reference of the framework benchmark (ADR 0042, issue #97).
+# Corten has no data layer and no sign-in, so the app brings sqlx, argon2, and sha2.
+[dependencies]
+# The features of the `corten new` template (compress) plus json for the JSON routes.
+corten = { package = "corten-run", version = "=0.3.0", features = ["json", "compress"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "postgres", "chrono", "migrate", "macros"] }
+chrono = { version = "0.4", default-features = false, features = ["std", "clock", "serde"] }
+serde = { version = "1", features = ["derive"] }
+argon2 = "0.6"
+sha2 = "0.11"
+
+# The profile of the `corten new` template.
+[profile.release]
+lto = "thin"
