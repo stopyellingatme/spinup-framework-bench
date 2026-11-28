@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "id": "adonis",
+  "name": "AdonisJS 7.7 (Node 24)",
+  "tier": 2,
+  "family": "js",
+  "data_path": "idiomatic",
+  "data_path_note": "Lucid ORM 22.5.1 (Note.query().select().where().orderBy().limit() on knex 3.3.0 and node-postgres 8.23.1)",
+  "variant": null,
+  "reference": false,
+  "workloads": [
+    "W1",
+    "W2",
+    "W3"
+  ],
+  "version": {
+    "value": "@adonisjs/core 7.7.1 (api starter kit, create-adonisjs 3.4.1), @adonisjs/lucid 22.5.1, @adonisjs/session 8.4.0, @adonisjs/auth 10.1.1, Node 24.22.3",
+    "source": "https://github.com/adonisjs/core/releases/tag/v7.7.1"
+  },
+  "image": {
+    "ref": "fwbench-app-adonis:1",
+    "binary": "/usr/local/bin/node"
+  },
+  "mapping": "mapping.json",
+  "seed_from": null,
+  "session_lifetime_s": 604800,
+  "port": 3333,
+  "cmd": [
+    "serve"
+  ],
+  "migrate": [
+    "migrate"
+  ],
+  "env": {
+    "DATABASE_URL": "{database_url}",
+    "PORT": "{port}",
+    "HOST": "0.0.0.0",
+    "NODE_ENV": "production",
+    "LOG_LEVEL": "warn",
+    "TZ": "UTC",
+    "APP_KEY": "fwbench-fixed-app-key-0123456789abcdef",
+    "APP_URL": "http://127.0.0.1:{port}",
+    "SESSION_DRIVER": "database",
+    "HASH_DRIVER": "argon",
+    "NOTES_DATA_PATH": "lucid"
+  },
+  "workers": {
+    "1": {
+      "WEB_CONCURRENCY": "1"
+    },
+    "2": {
+      "WEB_CONCURRENCY": "2"
+    }
+  },
+  "knobs": {
+    "DB_POOL_MAX": "10",
+    "UV_THREADPOOL_SIZE": "4"
+  },
+  "connections": 10,
+  "sweep": {
+    "1": [
+      {
+        "id": "p10",
+        "connections": 10,
+        "knobs": {
+          "DB_POOL_MAX": "10"
+        }
+      },
+      {
+        "id": "p5",
+        "connections": 5,
+        "knobs": {
+          "DB_POOL_MAX": "5"
+        }
+      },
+      {
+        "id": "p20",
+        "connections": 20,
+        "knobs": {
+          "DB_POOL_MAX": "20"
+        }
+      },
+      {
+        "id": "p40",
+        "connections": 40,
+        "knobs": {
+          "DB_POOL_MAX": "40"
+        }
+      },
+      {
+        "id": "p10-heap512",
+        "connections": 10,
+        "knobs": {
+          "DB_POOL_MAX": "10",
+          "NODE_OPTIONS": "--max-old-space-size=512"
+        }
+      },
+      {
+        "id": "p10-uv2",
+        "connections": 10,
+        "knobs": {
+          "DB_POOL_MAX": "10",
+          "UV_THREADPOOL_SIZE": "2"
+        }
+      }
+    ],
+    "2": [
+      {
+        "id": "c2-p10",
+        "connections": 20,
+        "knobs": {
+          "WEB_CONCURRENCY": "2",
+          "DB_POOL_MAX": "10"
+        }
+      },
+      {
+        "id": "c2-p5",
+        "connections": 10,
+        "knobs": {
+          "WEB_CONCURRENCY": "2",
+          "DB_POOL_MAX": "5"
+        }
+      },
+      {
+        "id": "c2-p20",
+        "connections": 40,
+        "knobs": {
+          "WEB_CONCURRENCY": "2",
+          "DB_POOL_MAX": "20"
+        }
+      },
+      {
+        "id": "c2-p10-heap512",
+        "connections": 20,
+        "knobs": {
+          "WEB_CONCURRENCY": "2",
+          "DB_POOL_MAX": "10",
+          "NODE_OPTIONS": "--max-old-space-size=512"
+        }
+      },
+      {
+        "id": "c2-p10-uv2",
+        "connections": 20,
+        "knobs": {
+          "WEB_CONCURRENCY": "2",
+          "DB_POOL_MAX": "10",
+          "UV_THREADPOOL_SIZE": "2"
+        }
+      },
+      {
+        "id": "c1-p10",
+        "connections": 10,
+        "knobs": {
+          "WEB_CONCURRENCY": "1",
+          "DB_POOL_MAX": "10"
+        }
+      }
+    ]
+  },
+  "winner": null,
+  "prewarm": [
+    "notes",
+    "sessions",
+    "users"
+  ],
+  "labels": [
+    "custom topology (2 cores: Node cluster wrapper, scheduling policy none)"
+  ],
+  "hash": {
+    "library": "@adonisjs/hash 10.1.1 argon2 driver on the argon2 npm package 0.45.2",
+    "backend": "the reference C implementation of argon2 (phc-winner-argon2) in the prebuilt linux-arm64 glibc binary of the argon2 package, on the libuv thread pool",
+    "params": "argon2id m=65536 t=3 p=4, salt 16 bytes, hash 32 bytes (Table 1). Table 2: HASH_DRIVER=scrypt gives the starter kit default, scrypt N=16384 r=8 p=1"
+  },
+  "middleware": "server: force_json_response, container_bindings, cors, healthz (bench). router: bodyparser, session (database store), shield (CSP and CSRF off, X-Frame-Options, HSTS, nosniff), initialize_auth, silent_auth. The list route adds auth (guard web)",
+  "config_sheet": "CONFIG.md",
+  "verified": false
+}
