@@ -5,7 +5,7 @@
   "tier": 1,
   "family": "python",
   "data_path": "idiomatic",
-  "data_path_note": "Django ORM (QuerySet.values on psycopg 3)",
+  "data_path_note": "Django ORM (QuerySet.values on psycopg 3). NOTES_DATA_PATH=raw gives the raw SQL row (connection.cursor())",
   "variant": null,
   "reference": false,
   "workloads": [

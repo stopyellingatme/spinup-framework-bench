@@ -30,6 +30,7 @@ The environment sets the rest. The descriptor `fwbench.json` lists every variabl
 - Gunicorn runs with `--worker-class gthread --keep-alive 75 --worker-tmp-dir /dev/shm --log-level warning`. The worker count comes from `WEB_CONCURRENCY` and the thread count from `GUNICORN_THREADS`. Gunicorn does not read cgroup limits.
 - The app does not run `clearsessions`. The expired session rows stay in the table.
 - The list view uses `Note.objects.filter(...).order_by("id").values(...)` and `JsonResponse`. It uses no serializer layer.
+- `NOTES_DATA_PATH=raw` selects the labelled raw SQL row in the same image. The list view then runs the same SQL text with `django.db.connection.cursor()`.
 
 See `CONFIG.md` for every value with its source.
 
