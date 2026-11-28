@@ -1,0 +1,44 @@
+{
+  "framework": "django",
+  "schema": "framework",
+  "protocol": "simple",
+  "table": "notes",
+  "columns": {
+    "user": "user_id",
+    "title": "title",
+    "body": "body",
+    "created": "created_at",
+    "updated": "updated_at"
+  },
+  "cookie_name": "sessionid",
+  "healthz_path": "/healthz",
+  "list_path": "/api/notes?limit=50",
+  "email_pattern": "user{n:03d}@bench.example",
+  "password": "bench-password-1",
+  "signup": {
+    "method": "POST",
+    "path": "/api/auth/register",
+    "body": {
+      "email": "{email}",
+      "password": "{password}"
+    },
+    "ok_status": [
+      201
+    ]
+  },
+  "signin": {
+    "method": "POST",
+    "path": "/api/auth/login",
+    "body": {
+      "email": "{email}",
+      "password": "{password}"
+    },
+    "ok_status": [
+      200
+    ],
+    "user_id_path": "user.id"
+  },
+  "app_role": null,
+  "seed_env": {},
+  "notes": "Django has no rate limit, so seed_env is empty. The migration command creates the auth, session, and notes tables. The list answer is {items}. The psycopg 3 driver binds parameters on the client by default, so the protocol is simple."
+}
