@@ -39,7 +39,8 @@
     "SESSION_SECRET": "fwbench-loco-fixed-session-secret-0123456789abcdef-0123456789abcdef",
     "JWT_SECRET": "fwbench-loco-fixed-jwt-secret-0123456789",
     "PASSWORD_HASH": "argon2id",
-    "NOTES_DATA_PATH": "seaorm"
+    "NOTES_DATA_PATH": "seaorm",
+    "DB_CONNECT_TIMEOUT": "30000"
   },
   "workers": {
     "1": {
