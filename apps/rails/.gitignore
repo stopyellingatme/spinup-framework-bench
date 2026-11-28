@@ -1,0 +1,8 @@
+.check/
+/.bundle
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+/config/master.key
+/public/assets
