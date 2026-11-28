@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "id": "rails-argon2",
+  "name": "Rails 8.1 (argon2id)",
+  "tier": 1,
+  "family": "ruby",
+  "data_path": "idiomatic",
+  "data_path_note": "ActiveRecord 8.1.4.1 (pg 1.7.0)",
+  "variant": "argon2id",
+  "reference": false,
+  "workloads": [
+    "W3"
+  ],
+  "version": {
+    "value": "8.1.4.1",
+    "source": "https://rubygems.org/gems/rails/versions/8.1.4.1"
+  },
+  "image": {
+    "ref": "fwbench-app-rails:1",
+    "binary": "/usr/local/bin/ruby"
+  },
+  "mapping": "mapping.json",
+  "seed_from": null,
+  "session_lifetime_s": 631138519,
+  "port": 3000,
+  "cmd": [],
+  "migrate": [
+    "./bin/rails",
+    "db:migrate"
+  ],
+  "env": {
+    "DATABASE_URL": "{database_url}",
+    "PORT": "{port}",
+    "RAILS_ENV": "production",
+    "SECRET_KEY_BASE": "fwbench-rails-fixed-secret-key-base-0123456789abcdef0123456789abcdef0123456789abcdef",
+    "RAILS_LOG_LEVEL": "warn",
+    "RUBY_YJIT_ENABLE": "1",
+    "PASSWORD_HASH": "argon2"
+  },
+  "workers": {
+    "1": {
+      "WEB_CONCURRENCY": "0"
+    },
+    "2": {
+      "WEB_CONCURRENCY": "2"
+    }
+  },
+  "knobs": {
+    "RAILS_MAX_THREADS": "3"
+  },
+  "connections": 3,
+  "sweep": {
+    "1": [
+      {
+        "id": "t3",
+        "connections": 3,
+        "knobs": {
+          "RAILS_MAX_THREADS": "3"
+        }
+      },
+      {
+        "id": "t5",
+        "connections": 5,
+        "knobs": {
+          "RAILS_MAX_THREADS": "5"
+        }
+      },
+      {
+        "id": "t16",
+        "connections": 16,
+        "knobs": {
+          "RAILS_MAX_THREADS": "16"
+        }
+      },
+      {
+        "id": "t5-arena2",
+        "connections": 5,
+        "knobs": {
+          "RAILS_MAX_THREADS": "5",
+          "MALLOC_ARENA_MAX": "2"
+        }
+      },
+      {
+        "id": "t5-nojit",
+        "connections": 5,
+        "knobs": {
+          "RAILS_MAX_THREADS": "5",
+          "RUBY_YJIT_ENABLE": "0"
+        }
+      }
+    ],
+    "2": [
+      {
+        "id": "t3",
+        "connections": 6,
+        "knobs": {
+          "RAILS_MAX_THREADS": "3"
+        }
+      },
+      {
+        "id": "t5",
+        "connections": 10,
+        "knobs": {
+          "RAILS_MAX_THREADS": "5"
+        }
+      },
+      {
+        "id": "t16",
+        "connections": 32,
+        "knobs": {
+          "RAILS_MAX_THREADS": "16"
+        }
+      },
+      {
+        "id": "t5-arena2",
+        "connections": 10,
+        "knobs": {
+          "RAILS_MAX_THREADS": "5",
+          "MALLOC_ARENA_MAX": "2"
+        }
+      }
+    ]
+  },
+  "winner": null,
+  "prewarm": [
+    "notes",
+    "sessions",
+    "users"
+  ],
+  "labels": [],
+  "hash": {
+    "library": "argon2 gem 2.3.3 (ffi 1.17.4)",
+    "backend": "phc-winner-argon2 reference C code (ref.c, -pthread), built in the image",
+    "params": "argon2id m=65536 KiB, t=3, p=4 (4 threads, CPU time is about 2.8 times the wall time)"
+  },
+  "middleware": "Rails 8.1 production stack: Rack::Sendfile, ActionDispatch::Static, ActionDispatch::Executor, Rack::Runtime, Rack::MethodOverride, ActionDispatch::RequestId, ActionDispatch::RemoteIp, Rails::Rack::SilenceRequest, Rails::Rack::Logger, ActionDispatch::ShowExceptions, ActionDispatch::DebugExceptions, ActionDispatch::Callbacks, ActionDispatch::Cookies, ActionDispatch::Session::CookieStore, ActionDispatch::Flash, ActionDispatch::ContentSecurityPolicy::Middleware, Rack::Head, Rack::ConditionalGet, Rack::ETag, Rack::TempfileReaper; controller: Authentication concern, allow_browser :modern, forgery protection",
+  "config_sheet": "../../CONFIG.md",
+  "verified": false
+}
