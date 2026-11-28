@@ -4,7 +4,7 @@
   "name": "Go control (net/http and pgx)",
   "tier": 2,
   "family": "go",
-  "data_path": "raw",
+  "data_path": "raw_sql",
   "data_path_note": "hand-written SQL with pgx v5 (the control is a raw SQL row by design)",
   "variant": null,
   "reference": false,
