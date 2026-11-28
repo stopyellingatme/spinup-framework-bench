@@ -1,0 +1,10 @@
+.check/
+vendor/
+frankenphp
+.env
+*.md
+fwbench.json
+mapping.json
+.git*
+storage/logs/*
+bootstrap/cache/*.php

@@ -1,0 +1,44 @@
+{
+  "framework": "laravel",
+  "schema": "framework",
+  "protocol": "prepared",
+  "table": "notes",
+  "columns": {
+    "user": "user_id",
+    "title": "title",
+    "body": "body",
+    "created": "created_at",
+    "updated": "updated_at"
+  },
+  "cookie_name": "laravel-session",
+  "healthz_path": "/healthz",
+  "list_path": "/api/notes?limit=50",
+  "email_pattern": "user{n:03d}@bench.example",
+  "password": "bench-password-1",
+  "signup": {
+    "method": "POST",
+    "path": "/api/auth/register",
+    "body": {
+      "email": "{email}",
+      "password": "{password}"
+    },
+    "ok_status": [
+      201
+    ]
+  },
+  "signin": {
+    "method": "POST",
+    "path": "/api/auth/login",
+    "body": {
+      "email": "{email}",
+      "password": "{password}"
+    },
+    "ok_status": [
+      200
+    ],
+    "user_id_path": "user.id"
+  },
+  "app_role": null,
+  "seed_env": {},
+  "notes": "Laravel has no rate limit on these routes, so seed_env is empty. The migration command creates the users, sessions, cache, jobs, and notes tables. The list answer is {items}. The session cookie value is encrypted with APP_KEY. PDO pgsql with ATTR_EMULATE_PREPARES false (the Laravel default) uses server-side prepared statements, so the protocol is prepared."
+}

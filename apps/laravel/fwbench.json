@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "id": "laravel",
+  "name": "Laravel 13.44.1 (Octane 2.26.0 on FrankenPHP 1.14.0)",
+  "tier": 1,
+  "family": "php",
+  "data_path": "idiomatic",
+  "data_path_note": "Eloquent ORM (Model::where()->orderBy()->limit()->get() on PDO pgsql)",
+  "variant": null,
+  "reference": false,
+  "workloads": [
+    "W1",
+    "W2",
+    "W3"
+  ],
+  "version": {
+    "value": "laravel/framework v13.44.1, laravel/octane v2.26.0, FrankenPHP v1.14.0 (Caddy v2.11.9), PHP 8.5.13 ZTS",
+    "source": "https://github.com/laravel/framework/releases/tag/v13.44.1"
+  },
+  "image": {
+    "ref": "fwbench-app-laravel:1",
+    "binary": "/usr/local/bin/frankenphp"
+  },
+  "mapping": "mapping.json",
+  "seed_from": null,
+  "session_lifetime_s": 604800,
+  "port": 8000,
+  "cmd": [
+    "serve"
+  ],
+  "migrate": [
+    "migrate"
+  ],
+  "env": {
+    "DATABASE_URL": "{database_url}",
+    "PORT": "{port}",
+    "APP_KEY": "base64:ZndiZW5jaC1maXhlZC1hcHAta2V5LTAxMjM0NTY3ODk=",
+    "APP_ENV": "production",
+    "APP_DEBUG": "false",
+    "LOG_CHANNEL": "stderr",
+    "LOG_LEVEL": "error",
+    "DB_CONNECTION": "pgsql",
+    "SESSION_DRIVER": "database",
+    "SESSION_LIFETIME": "10080",
+    "HASH_DRIVER": "argon2id",
+    "ARGON_MEMORY": "65536",
+    "ARGON_TIME": "3",
+    "ARGON_THREADS": "4",
+    "NOTES_DATA_PATH": "eloquent"
+  },
+  "workers": {
+    "1": {
+      "OCTANE_WORKERS": "1",
+      "GOMAXPROCS": "1"
+    },
+    "2": {
+      "OCTANE_WORKERS": "2",
+      "GOMAXPROCS": "2"
+    }
+  },
+  "knobs": {
+    "OCTANE_MAX_REQUESTS": "500",
+    "PHP_MEMORY_LIMIT": "128M"
+  },
+  "connections": 1,
+  "sweep": {
+    "1": [
+      {
+        "id": "w1",
+        "connections": 1,
+        "knobs": {
+          "OCTANE_WORKERS": "1"
+        }
+      },
+      {
+        "id": "w2",
+        "connections": 2,
+        "knobs": {
+          "OCTANE_WORKERS": "2"
+        }
+      },
+      {
+        "id": "w4",
+        "connections": 4,
+        "knobs": {
+          "OCTANE_WORKERS": "4"
+        }
+      },
+      {
+        "id": "w8",
+        "connections": 8,
+        "knobs": {
+          "OCTANE_WORKERS": "8"
+        }
+      },
+      {
+        "id": "w2-maxreq-high",
+        "connections": 2,
+        "knobs": {
+          "OCTANE_WORKERS": "2",
+          "OCTANE_MAX_REQUESTS": "1000000"
+        }
+      },
+      {
+        "id": "w2-mem256",
+        "connections": 2,
+        "knobs": {
+          "OCTANE_WORKERS": "2",
+          "PHP_MEMORY_LIMIT": "256M"
+        }
+      }
+    ],
+    "2": [
+      {
+        "id": "w2",
+        "connections": 2,
+        "knobs": {
+          "OCTANE_WORKERS": "2"
+        }
+      },
+      {
+        "id": "w4",
+        "connections": 4,
+        "knobs": {
+          "OCTANE_WORKERS": "4"
+        }
+      },
+      {
+        "id": "w8",
+        "connections": 8,
+        "knobs": {
+          "OCTANE_WORKERS": "8"
+        }
+      },
+      {
+        "id": "w16",
+        "connections": 16,
+        "knobs": {
+          "OCTANE_WORKERS": "16"
+        }
+      },
+      {
+        "id": "w4-maxreq-high",
+        "connections": 4,
+        "knobs": {
+          "OCTANE_WORKERS": "4",
+          "OCTANE_MAX_REQUESTS": "1000000"
+        }
+      },
+      {
+        "id": "w4-mem256",
+        "connections": 4,
+        "knobs": {
+          "OCTANE_WORKERS": "4",
+          "PHP_MEMORY_LIMIT": "256M"
+        }
+      }
+    ]
+  },
+  "winner": null,
+  "prewarm": [
+    "notes",
+    "sessions",
+    "users"
+  ],
+  "labels": [],
+  "hash": {
+    "library": "PHP password_hash (PASSWORD_ARGON2ID) through the Laravel argon2id hasher",
+    "backend": "libargon2 (PHP built with --with-password-argon2), linux/arm64",
+    "params": "argon2id m=65536 t=3 p=4 (Table 1). Table 2: HASH_DRIVER=bcrypt gives bcrypt with 12 rounds (BCRYPT_ROUNDS default)"
+  },
+  "middleware": "global: InvokeDeferredCallbacks, TrustProxies, HandleCors, PreventRequestsDuringMaintenance, ValidatePostSize, TrimStrings, ConvertEmptyStringsToNull. web (api routes): EncryptCookies, AddQueuedCookiesToResponse, StartSession, ShareErrorsFromSession, PreventRequestForgery, SubstituteBindings, then auth on the list route",
+  "config_sheet": "CONFIG.md",
+  "verified": false
+}
