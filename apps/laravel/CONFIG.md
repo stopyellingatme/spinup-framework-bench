@@ -9,7 +9,7 @@ Status: `"verified": false` in `fwbench.json`. A reviewer sets it to `true` afte
 A reviewer checked every row against the official page and the code of the app. The checks that need Docker (`php -i`, the log line about HTTP/2, the image ID, the thread counts, the statement counts) were not run again. The sheet marks them.
 
 Corrections:
-- The global middleware list missed `ValidatePathEncoding`. It is added in the section "Middleware that the routes pass". The `middleware` key of `fwbench.json` needs the same fix (see the review result).
+- The global middleware list missed `ValidatePathEncoding`. It is added in the section "Middleware that the routes pass". The `middleware` key of `fwbench.json` now has it too, as the first global middleware (fixed on 2026-11-28, no change of behavior). The order comes from `getGlobalMiddleware` in `src/Illuminate/Foundation/Configuration/Middleware.php` of v13.44.1 (GitHub tag and the vendor copy in the image).
 - The row "Query protocol" named the wrong source. `PostgresConnector` overrides the options of `Connector`, so Laravel does not set `PDO::ATTR_EMULATE_PREPARES` for pgsql. The effect is the same (native prepared statements). The text in `mapping.json` notes has the same wrong reason.
 - The row "Autoloader" had a dead anchor. The Laravel 13 docs no longer have an autoloader section. The row now cites the Composer docs.
 - The row "Connections" said "Laravel has no pool". No page says it, so the text is removed.
@@ -99,7 +99,7 @@ The skeleton has the session guard and the `users` and `sessions` tables, but no
 
 The default stacks of Laravel 13.44.1. No middleware is added or removed.
 
-Correction of 2026-11-28: the global stack of v13.44.1 starts with `ValidatePathEncoding`. The first version of this sheet and the `middleware` key of `fwbench.json` omit it (source: `getGlobalMiddleware` in https://github.com/laravel/framework/blob/v13.44.1/src/Illuminate/Foundation/Configuration/Middleware.php). `TrustHosts` is off by default. The web group list below is correct.
+Correction of 2026-11-28: the global stack of v13.44.1 starts with `ValidatePathEncoding`. The first version of this sheet and of the `middleware` key of `fwbench.json` omitted it. Both now list it first (source: `getGlobalMiddleware` in https://github.com/laravel/framework/blob/v13.44.1/src/Illuminate/Foundation/Configuration/Middleware.php). `TrustHosts` is off by default. The web group list below is correct.
 
 Global (every route, `/healthz` too): `ValidatePathEncoding`, `InvokeDeferredCallbacks`, `TrustProxies`, `HandleCors`, `PreventRequestsDuringMaintenance`, `ValidatePostSize`, `TrimStrings`, `ConvertEmptyStringsToNull`.
 
@@ -128,7 +128,7 @@ The counts of the two auth routes are from the Laravel source and are not measur
 | Size | 653,267,327 bytes (653 MB). Most of it is the FrankenPHP base image |
 | User | `app` (uid 10001) |
 | Binary | `/usr/local/bin/frankenphp` (the server). `php artisan octane:start` is PID 1 and supervises it |
-| Build | a build stage with Composer, then a runtime stage with no Composer |
+| Build | a build stage with Composer, then a runtime stage with no Composer. The build stage copies the Octane stub `vendor/laravel/octane/src/Commands/stubs/frankenphp-worker.php` to `public/`, as `octane:install` does |
 
 ## Conformance (appcheck, slot 0, one core settings, 2026-11-28)
 
@@ -144,6 +144,8 @@ label: writes on each request, protocol: prepared
 | W2 `GET /api/notes?limit=50` | 4.021: the select on `sessions`, the select on `users` by id, the select on `notes`, the update on `sessions`, and the lottery delete on about 2 percent of the requests. The window also had 2 `set search_path` statements from the worker restarts |
 
 The plan of the list query is a `Limit` over an `Index Scan using notes_user_id_id_idx`. The transactions per request (7.3) are more than the statements. We think that the prepare and the close of each PDO statement count as separate transactions. This is not verified.
+
+Build fix of 2026-11-28 (unit AF): `octane:install` writes `public/frankenphp-worker.php` and adds it to `.gitignore`, so the repository does not hold the file. The first image came from a worktree that had the file. An image built from a clean clone did not start: `octane:start` tried to copy the stub into `public/`, and the user `app` cannot write there. The `Dockerfile` now copies the same stub (the same bytes) in the build stage. The app behavior does not change. After this fix the appcheck (slot 2) passed: 4.016 statements per request, 7.207 transactions per request, 326.5 WAL bytes per request, label `writes on each request`, protocol `prepared`. The image is 653,267,641 bytes.
 
 The raw SQL row (`NOTES_DATA_PATH=pdo`) also passed the conformance check on 2026-11-28: 4.023 statements per request, 7.221 transactions per request, 582.2 WAL bytes per request, label `writes on each request`.
 

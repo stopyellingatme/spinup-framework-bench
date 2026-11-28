@@ -17,8 +17,11 @@ ENV COMPOSER_ALLOW_SUPERUSER=1
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-interaction --no-progress
 COPY . .
+# The Octane worker script is ignored by git (the default .gitignore of octane:install). Copy the stub of
+# Octane here, as octane:install does. The runtime user cannot write public/, so the start cannot copy it.
 # The caches that do not depend on the environment are made here. The config cache is made at the start.
-RUN composer dump-autoload --no-dev --optimize --classmap-authoritative --no-interaction \
+RUN cp vendor/laravel/octane/src/Commands/stubs/frankenphp-worker.php public/frankenphp-worker.php \
+ && composer dump-autoload --no-dev --optimize --classmap-authoritative --no-interaction \
  && php artisan route:cache \
  && php artisan event:cache \
  && php artisan view:cache \
