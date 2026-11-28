@@ -1,0 +1,7 @@
+_build/
+deps/
+.check/
+.elixir_ls/
+*.md
+fwbench.json
+mapping.json

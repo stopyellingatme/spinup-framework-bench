@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "id": "phoenix",
+  "name": "Phoenix 1.8.17 (Bandit 1.15.0)",
+  "tier": 1,
+  "family": "beam",
+  "data_path": "idiomatic",
+  "data_path_note": "Ecto 3.14 (Ecto.Query and Repo.all on Postgrex 0.23)",
+  "variant": null,
+  "reference": false,
+  "workloads": [
+    "W1",
+    "W2",
+    "W3"
+  ],
+  "version": {
+    "value": "Phoenix 1.8.17, Bandit 1.15.0, Ecto SQL 3.14.0, Postgrex 0.23.0, argon2_elixir 4.1.3, bcrypt_elixir 3.3.2, Elixir 1.20.3, Erlang/OTP 29.0.5 (ERTS 17.0.5)",
+    "source": "https://hex.pm/api/packages/phoenix"
+  },
+  "image": {
+    "ref": "fwbench-app-phoenix:1",
+    "binary": "/app/erts-17.0.5/bin/beam.smp"
+  },
+  "mapping": "mapping.json",
+  "seed_from": null,
+  "session_lifetime_s": 1209600,
+  "port": 4000,
+  "cmd": [
+    "serve"
+  ],
+  "migrate": [
+    "migrate"
+  ],
+  "env": {
+    "DATABASE_URL": "{database_url}",
+    "PORT": "{port}",
+    "SECRET_KEY_BASE": "fwbench-fixed-secret-key-base-not-for-production-0123456789abcdef0123456789abcdef",
+    "PHX_HOST": "localhost",
+    "PASSWORD_HASHER": "argon2"
+  },
+  "workers": {
+    "1": {
+      "ELIXIR_ERL_OPTIONS": "+S 1:1 +A 8"
+    },
+    "2": {
+      "ELIXIR_ERL_OPTIONS": "+S 2:2 +A 8"
+    }
+  },
+  "knobs": {
+    "POOL_SIZE": "10"
+  },
+  "connections": 10,
+  "sweep": {
+    "1": [
+      {
+        "id": "p5",
+        "connections": 5,
+        "knobs": {
+          "POOL_SIZE": "5"
+        }
+      },
+      {
+        "id": "p10",
+        "connections": 10,
+        "knobs": {
+          "POOL_SIZE": "10"
+        }
+      },
+      {
+        "id": "p20",
+        "connections": 20,
+        "knobs": {
+          "POOL_SIZE": "20"
+        }
+      },
+      {
+        "id": "p40",
+        "connections": 40,
+        "knobs": {
+          "POOL_SIZE": "40"
+        }
+      },
+      {
+        "id": "p10-sbwt-none",
+        "connections": 10,
+        "knobs": {
+          "POOL_SIZE": "10",
+          "ELIXIR_ERL_OPTIONS": "+S 1:1 +A 8 +sbwt none +sbwtdcpu none +sbwtdio none"
+        }
+      },
+      {
+        "id": "p10-aobf",
+        "connections": 10,
+        "knobs": {
+          "POOL_SIZE": "10",
+          "ELIXIR_ERL_OPTIONS": "+S 1:1 +A 8 +MBas aobf +MHas aobf"
+        }
+      }
+    ],
+    "2": [
+      {
+        "id": "p5",
+        "connections": 5,
+        "knobs": {
+          "POOL_SIZE": "5"
+        }
+      },
+      {
+        "id": "p10",
+        "connections": 10,
+        "knobs": {
+          "POOL_SIZE": "10"
+        }
+      },
+      {
+        "id": "p20",
+        "connections": 20,
+        "knobs": {
+          "POOL_SIZE": "20"
+        }
+      },
+      {
+        "id": "p40",
+        "connections": 40,
+        "knobs": {
+          "POOL_SIZE": "40"
+        }
+      },
+      {
+        "id": "p10-sbwt-none",
+        "connections": 10,
+        "knobs": {
+          "POOL_SIZE": "10",
+          "ELIXIR_ERL_OPTIONS": "+S 2:2 +A 8 +sbwt none +sbwtdcpu none +sbwtdio none"
+        }
+      },
+      {
+        "id": "p10-aobf",
+        "connections": 10,
+        "knobs": {
+          "POOL_SIZE": "10",
+          "ELIXIR_ERL_OPTIONS": "+S 2:2 +A 8 +MBas aobf +MHas aobf"
+        }
+      }
+    ]
+  },
+  "winner": null,
+  "prewarm": [
+    "notes",
+    "users_tokens",
+    "users"
+  ],
+  "labels": [],
+  "hash": {
+    "library": "argon2_elixir 4.1.3 (through comeonin 5.5.1)",
+    "backend": "the reference Argon2 C code that argon2_elixir bundles, compiled as a NIF for linux/arm64. It runs on a dirty CPU scheduler",
+    "params": "argon2id m=65536 (m_cost 16) t=3 p=4 (Table 1). Table 2: PASSWORD_HASHER=bcrypt gives bcrypt_elixir 3.3.2 with log_rounds 12, the phx.gen.auth default on Unix"
+  },
+  "middleware": "Endpoint: Plug.Static, Plug.RequestId, Plug.Telemetry, Plug.Parsers, Plug.MethodOverride, Plug.Head, Plug.Session (cookie store), Router. API routes: accepts json, fetch_session, fetch_current_scope_for_user (the phx.gen.auth default). /healthz: the endpoint plugs only",
+  "config_sheet": "CONFIG.md",
+  "verified": false
+}
