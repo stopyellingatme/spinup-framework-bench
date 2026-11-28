@@ -1,0 +1,8 @@
+.check/
+__pycache__/
+*.pyc
+.gitignore
+requirements.in
+*.md
+fwbench.json
+mapping.json
