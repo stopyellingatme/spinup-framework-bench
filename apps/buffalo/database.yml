@@ -1,0 +1,20 @@
+---
+development:
+  dialect: postgres
+  database: bench_development
+  user: postgres
+  password: postgres
+  host: 127.0.0.1
+  pool: 5
+
+test:
+  url: {{envOr "TEST_DATABASE_URL" "postgres://postgres:postgres@127.0.0.1:5432/bench_test?sslmode=disable"}}
+
+# The scaffold sets only the url. The benchmark sets the pool. The Pop default for pool is
+# 0 (unlimited), and the default for the idle pool is 2 (database/sql). The key of the idle
+# pool is idlepool. Pop reads the file with yaml.v2 and no tags, so the key idle_pool is
+# ignored with no error. See CONFIG.md.
+production:
+  url: {{envOr "DATABASE_URL" "postgres://postgres:postgres@127.0.0.1:5432/bench_production?sslmode=disable"}}
+  pool: {{envOr "DATABASE_POOL" "16"}}
+  idlepool: {{envOr "DATABASE_IDLE_POOL" "16"}}

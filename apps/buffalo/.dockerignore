@@ -1,0 +1,5 @@
+.check
+.git
+bin
+tmp
+Dockerfile
