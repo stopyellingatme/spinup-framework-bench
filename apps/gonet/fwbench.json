@@ -28,7 +28,7 @@
       {"id": "c16", "connections": 16, "knobs": {"DATABASE_MAX_CONNS": "16"}},
       {"id": "c32", "connections": 32, "knobs": {"DATABASE_MAX_CONNS": "32"}},
       {"id": "c40", "connections": 40, "knobs": {"DATABASE_MAX_CONNS": "40"}},
-      {"id": "c16-gogc200", "connections": 16, "knobs": {"DATABASE_MAX_CONNS": "16", "GOGC": "200"}}
+      {"id": "c16_gogc200", "connections": 16, "knobs": {"DATABASE_MAX_CONNS": "16", "GOGC": "200"}}
     ],
     "2": [
       {"id": "c8", "connections": 8, "knobs": {"DATABASE_MAX_CONNS": "8"}},
@@ -36,7 +36,7 @@
       {"id": "c24", "connections": 24, "knobs": {"DATABASE_MAX_CONNS": "24"}},
       {"id": "c32", "connections": 32, "knobs": {"DATABASE_MAX_CONNS": "32"}},
       {"id": "c40", "connections": 40, "knobs": {"DATABASE_MAX_CONNS": "40"}},
-      {"id": "c24-gogc200", "connections": 24, "knobs": {"DATABASE_MAX_CONNS": "24", "GOGC": "200"}}
+      {"id": "c24_gogc200", "connections": 24, "knobs": {"DATABASE_MAX_CONNS": "24", "GOGC": "200"}}
     ]
   },
   "winner": null,

@@ -98,7 +98,7 @@
         }
       },
       {
-        "id": "c10-min10",
+        "id": "c10_min10",
         "connections": 10,
         "knobs": {
           "DB_MAX_CONNECTIONS": "10",
@@ -148,7 +148,7 @@
         }
       },
       {
-        "id": "c16-min16",
+        "id": "c16_min16",
         "connections": 16,
         "knobs": {
           "DB_MAX_CONNECTIONS": "16",

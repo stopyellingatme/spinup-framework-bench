@@ -40,15 +40,15 @@
       {"id": "p5", "connections": 5, "knobs": {"DATABASE_POOL_MAX": "5", "UV_THREADPOOL_SIZE": "4"}},
       {"id": "p20", "connections": 20, "knobs": {"DATABASE_POOL_MAX": "20", "UV_THREADPOOL_SIZE": "4"}},
       {"id": "p40", "connections": 40, "knobs": {"DATABASE_POOL_MAX": "40", "UV_THREADPOOL_SIZE": "4"}},
-      {"id": "p10-heap1536", "connections": 10, "knobs": {"DATABASE_POOL_MAX": "10", "UV_THREADPOOL_SIZE": "4", "NODE_OPTIONS": "--max-old-space-size=1536"}},
-      {"id": "p10-uv8", "connections": 10, "knobs": {"DATABASE_POOL_MAX": "10", "UV_THREADPOOL_SIZE": "8"}}
+      {"id": "p10_heap1536", "connections": 10, "knobs": {"DATABASE_POOL_MAX": "10", "UV_THREADPOOL_SIZE": "4", "NODE_OPTIONS": "--max-old-space-size=1536"}},
+      {"id": "p10_uv8", "connections": 10, "knobs": {"DATABASE_POOL_MAX": "10", "UV_THREADPOOL_SIZE": "8"}}
     ],
     "2": [
       {"id": "p10", "connections": 20, "knobs": {"DATABASE_POOL_MAX": "10", "UV_THREADPOOL_SIZE": "4"}},
       {"id": "p5", "connections": 10, "knobs": {"DATABASE_POOL_MAX": "5", "UV_THREADPOOL_SIZE": "4"}},
       {"id": "p20", "connections": 40, "knobs": {"DATABASE_POOL_MAX": "20", "UV_THREADPOOL_SIZE": "4"}},
-      {"id": "p10-heap768", "connections": 20, "knobs": {"DATABASE_POOL_MAX": "10", "UV_THREADPOOL_SIZE": "4", "NODE_OPTIONS": "--max-old-space-size=768"}},
-      {"id": "p10-uv8", "connections": 20, "knobs": {"DATABASE_POOL_MAX": "10", "UV_THREADPOOL_SIZE": "8"}}
+      {"id": "p10_heap768", "connections": 20, "knobs": {"DATABASE_POOL_MAX": "10", "UV_THREADPOOL_SIZE": "4", "NODE_OPTIONS": "--max-old-space-size=768"}},
+      {"id": "p10_uv8", "connections": 20, "knobs": {"DATABASE_POOL_MAX": "10", "UV_THREADPOOL_SIZE": "8"}}
     ]
   },
   "winner": null,

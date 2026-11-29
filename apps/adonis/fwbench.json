@@ -88,7 +88,7 @@
         }
       },
       {
-        "id": "p10-heap512",
+        "id": "p10_heap512",
         "connections": 10,
         "knobs": {
           "DB_POOL_MAX": "10",
@@ -96,7 +96,7 @@
         }
       },
       {
-        "id": "p10-uv2",
+        "id": "p10_uv2",
         "connections": 10,
         "knobs": {
           "DB_POOL_MAX": "10",
@@ -106,7 +106,7 @@
     ],
     "2": [
       {
-        "id": "c2-p10",
+        "id": "c2_p10",
         "connections": 20,
         "knobs": {
           "WEB_CONCURRENCY": "2",
@@ -114,7 +114,7 @@
         }
       },
       {
-        "id": "c2-p5",
+        "id": "c2_p5",
         "connections": 10,
         "knobs": {
           "WEB_CONCURRENCY": "2",
@@ -122,7 +122,7 @@
         }
       },
       {
-        "id": "c2-p20",
+        "id": "c2_p20",
         "connections": 40,
         "knobs": {
           "WEB_CONCURRENCY": "2",
@@ -130,7 +130,7 @@
         }
       },
       {
-        "id": "c2-p10-heap512",
+        "id": "c2_p10_heap512",
         "connections": 20,
         "knobs": {
           "WEB_CONCURRENCY": "2",
@@ -139,7 +139,7 @@
         }
       },
       {
-        "id": "c2-p10-uv2",
+        "id": "c2_p10_uv2",
         "connections": 20,
         "knobs": {
           "WEB_CONCURRENCY": "2",
@@ -148,7 +148,7 @@
         }
       },
       {
-        "id": "c1-p10",
+        "id": "c1_p10",
         "connections": 10,
         "knobs": {
           "WEB_CONCURRENCY": "1",
