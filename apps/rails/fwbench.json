@@ -4,7 +4,7 @@
   "workloads": ["W1", "W2", "W3"],
   "version": {"value": "8.1.4.1", "source": "https://rubygems.org/gems/rails/versions/8.1.4.1"},
   "image": {"ref": "fwbench-app-rails:1", "binary": "/usr/local/bin/ruby"},
-  "mapping": "mapping.json", "seed_from": null, "session_lifetime_s": 631138519,
+  "mapping": "mapping.json", "seed_from": null, "session_lifetime_s": 631152000,
   "port": 3000, "cmd": [], "migrate": ["./bin/rails", "db:migrate"],
   "env": {
     "DATABASE_URL": "{database_url}", "PORT": "{port}", "RAILS_ENV": "production",
@@ -17,15 +17,13 @@
     "1": [
       {"id": "t3", "connections": 3, "knobs": {"RAILS_MAX_THREADS": "3"}},
       {"id": "t5", "connections": 5, "knobs": {"RAILS_MAX_THREADS": "5"}},
-      {"id": "t16", "connections": 16, "knobs": {"RAILS_MAX_THREADS": "16"}},
-      {"id": "t5-arena2", "connections": 5, "knobs": {"RAILS_MAX_THREADS": "5", "MALLOC_ARENA_MAX": "2"}},
-      {"id": "t5-nojit", "connections": 5, "knobs": {"RAILS_MAX_THREADS": "5", "RUBY_YJIT_ENABLE": "0"}}
+      {"id": "t16", "connections": 16, "knobs": {"RAILS_MAX_THREADS": "16"}}
     ],
     "2": [
       {"id": "t3", "connections": 6, "knobs": {"RAILS_MAX_THREADS": "3"}},
       {"id": "t5", "connections": 10, "knobs": {"RAILS_MAX_THREADS": "5"}},
       {"id": "t16", "connections": 32, "knobs": {"RAILS_MAX_THREADS": "16"}},
-      {"id": "t5-arena2", "connections": 10, "knobs": {"RAILS_MAX_THREADS": "5", "MALLOC_ARENA_MAX": "2"}}
+      {"id": "t5-narenas2", "connections": 10, "knobs": {"RAILS_MAX_THREADS": "5", "MALLOC_CONF": "narenas:2"}}
     ]
   },
   "winner": null, "prewarm": ["notes", "sessions", "users"], "labels": [],

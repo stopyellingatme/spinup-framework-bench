@@ -169,7 +169,7 @@
     "backend": "libargon2 (PHP built with --with-password-argon2), linux/arm64",
     "params": "argon2id m=65536 t=3 p=4 (Table 1). Table 2: HASH_DRIVER=bcrypt gives bcrypt with 12 rounds (BCRYPT_ROUNDS default)"
   },
-  "middleware": "global: InvokeDeferredCallbacks, TrustProxies, HandleCors, PreventRequestsDuringMaintenance, ValidatePostSize, TrimStrings, ConvertEmptyStringsToNull. web (api routes): EncryptCookies, AddQueuedCookiesToResponse, StartSession, ShareErrorsFromSession, PreventRequestForgery, SubstituteBindings, then auth on the list route",
+  "middleware": "global: ValidatePathEncoding, InvokeDeferredCallbacks, TrustProxies, HandleCors, PreventRequestsDuringMaintenance, ValidatePostSize, TrimStrings, ConvertEmptyStringsToNull. web (api routes): EncryptCookies, AddQueuedCookiesToResponse, StartSession, ShareErrorsFromSession, PreventRequestForgery, SubstituteBindings, then auth on the list route",
   "config_sheet": "CONFIG.md",
   "verified": false
 }

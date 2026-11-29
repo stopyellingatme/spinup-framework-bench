@@ -1,7 +1,8 @@
 import json
+import os
 
 from django.contrib.auth import authenticate, get_user_model, login
-from django.db import IntegrityError
+from django.db import IntegrityError, connection
 from django.http import HttpResponse, JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_GET, require_POST
@@ -9,6 +10,18 @@ from django.views.decorators.http import require_GET, require_POST
 from .models import Note
 
 FIELDS = ("id", "title", "body", "created_at", "updated_at")
+
+# NOTES_DATA_PATH=raw selects the labelled raw SQL row of ADR 0042, section 10, item 6.
+# Any other value (or no value) selects the headline ORM row.
+RAW = os.environ.get("NOTES_DATA_PATH", "orm") == "raw"
+
+# The raw row sends the same SQL text as the ORM query below. psycopg 3 binds the
+# parameters on the client, so both rows send the same statement to the server.
+RAW_SQL = (
+    'SELECT "notes"."id" AS "id", "notes"."title" AS "title", "notes"."body" AS "body", '
+    '"notes"."created_at" AS "created_at", "notes"."updated_at" AS "updated_at" '
+    'FROM "notes" WHERE "notes"."user_id" = %s ORDER BY 1 ASC LIMIT %s'
+)
 
 
 def healthz(request):
@@ -65,6 +78,11 @@ def list_notes(request):
     except ValueError:
         limit = 50
     limit = min(max(limit, 1), 100)
+    if RAW:
+        with connection.cursor() as cursor:
+            cursor.execute(RAW_SQL, [request.user.id, limit])
+            rows = [dict(zip(FIELDS, row)) for row in cursor.fetchall()]
+        return JsonResponse({"items": rows})
     rows = (
         Note.objects.filter(user_id=request.user.id)
         .order_by("id")

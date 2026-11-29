@@ -1,6 +1,6 @@
 # Configuration sheet: django (Django 6.1.3 with Gunicorn)
 
-Label: none. Tier 1, headline data path: the Django ORM.
+Label: none. Tier 1, headline data path: the Django ORM. The same image also gives the labelled raw SQL row of ADR 0042, section 10, item 6, with `NOTES_DATA_PATH=raw`.
 
 Status: `"verified": false` in `fwbench.json`. A reviewer sets it to `true` after the check of this sheet.
 
@@ -41,6 +41,7 @@ All other packages are in `requirements.txt` with their hashes: asgiref 3.13.0, 
 | Pool library | the psycopg 3 pool that Django 6.1 supports (`OPTIONS["pool"]`), one pool for each worker process. The Django source opens the pool when the first connection is needed, so each worker opens its own pool after the fork | https://docs.djangoproject.com/en/6.1/ref/databases/#connection-pool | verified |
 | Pool size | `DATABASE_POOL_MAX_SIZE=8` for each worker, `min_size` 4. The total is workers times that value and is 40 at most. The settings file refuses a larger total. The psycopg pool default is `min_size` 4 and `max_size` `None`. The value `None` keeps the pool at `min_size`. The app sets `max_size` to the knob, so each pool grows from 4 to 8 on demand | https://www.psycopg.org/psycopg3/docs/api/pool.html#psycopg_pool.ConnectionPool | verified |
 | `CONN_MAX_AGE` | 0 (the default). The pool owns the connections. Django needs 0 when the pool is on | https://docs.djangoproject.com/en/6.1/ref/databases/#connection-pool and https://docs.djangoproject.com/en/6.1/ref/settings/#conn-max-age | verified |
+| Raw SQL row | `NOTES_DATA_PATH=raw` (an environment switch of the same image, read once at start). The list view then runs the W2 query with `django.db.connection.cursor()` and builds the five fields from the rows. The SQL text is a copy of the text that the ORM query makes, so both rows send the same statement. Any other value, or no value, gives the headline ORM row. The descriptor does not set the variable. The harness adds it for the raw row, as for phoenix | https://docs.djangoproject.com/en/6.1/topics/db/sql/#executing-custom-sql-directly and ADR 0042, section 10, item 6 | verified (2026-11-28, appcheck in both modes) |
 | Query protocol | psycopg 3 default: client-side binding, no prepared statement (`server_side_binding` is off). The Django source sets `prepare_threshold` to `None`, so there is no automatic prepared statement. The mapping says `simple` | https://docs.djangoproject.com/en/6.1/ref/databases/#server-side-parameters-binding and `django/db/backends/postgresql/base.py` 6.1.3 | verified |
 | Session engine | `django.contrib.sessions.backends.db` (the default), table `django_session` | https://docs.djangoproject.com/en/6.1/ref/settings/#session-engine and https://docs.djangoproject.com/en/6.1/topics/http/sessions/ | verified |
 | Session lifetime | 1,209,600 s (two weeks, `SESSION_COOKIE_AGE`), absolute | https://docs.djangoproject.com/en/6.1/ref/settings/#session-cookie-age | verified |
@@ -129,6 +130,10 @@ label: read only, protocol: simple
 
 The plan of the list query is a `Limit` over an `Index Scan using notes_user_id_id_idx`. The label is `read only`.
 
+Raw SQL row (`NOTES_DATA_PATH=raw`, appcheck slot 2, 2026-11-28). The check ran once in each mode. The raw mode used a copy of `fwbench.json` outside the worktree with `NOTES_DATA_PATH=raw` added to `env`. Both modes passed with 3.000 statements per request. pg_stat_statements shows the same three statements in both modes. The notes statement is `SELECT "notes"."id" AS "id", ... FROM "notes" WHERE "notes"."user_id" = $1 ORDER BY 1 ASC LIMIT $2` in both modes.
+
+The appcheck with the dataset tools of `fw/int` gave the label `writes on each request` (about 394 WAL bytes per request) in both modes, and also for the unchanged ORM row. Those tools count the WAL of the whole cluster in the window, with no idle window. With the dataset tools of the integration worktree (`SPERF`, the "stable WAL label" change), both modes gave `0.0 net (0.0 raw, 0.0 idle)` and the label `read only`.
+
 ## What differs from a default app
 
 - Production values: `DEBUG=False`, a fixed `SECRET_KEY`, `ALLOWED_HOSTS=*`, and logging at warning level.
@@ -138,6 +143,7 @@ The plan of the list query is a `Limit` over an `Index Scan using notes_user_id_
 - Plain Django with no REST layer, no `clearsessions`, and no static file route.
 - Gunicorn with the `gthread` worker, `--keep-alive 75`, and a worker directory in `/dev/shm`. The Gunicorn default is the `sync` worker with a keep-alive of 2 s.
 - The list view uses `QuerySet.values()`, which returns dictionaries and builds no model objects.
+- `NOTES_DATA_PATH=raw` selects the labelled raw SQL row on `connection.cursor()`.
 
 ## Review of 2026-11-28
 
@@ -155,6 +161,6 @@ Corrections to the earlier sheet:
 
 Open points (see the report of the review for the fairness issues):
 
-- The raw SQL row that ADR 0042, section 10, item 6 asks for does not exist in this app.
+- Fixed on 2026-11-28: the raw SQL row that ADR 0042, section 10, item 6 asks for now exists (`NOTES_DATA_PATH=raw`).
 - No test asserts the real parallelism of Argon2, as ADR 0042, section 9.3, item 4 asks.
 - The image size and the conformance numbers come from the author and are not checked again.

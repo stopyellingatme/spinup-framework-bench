@@ -48,8 +48,7 @@
       {"id": "p5", "connections": 10, "knobs": {"DATABASE_POOL_MAX": "5", "UV_THREADPOOL_SIZE": "4"}},
       {"id": "p20", "connections": 40, "knobs": {"DATABASE_POOL_MAX": "20", "UV_THREADPOOL_SIZE": "4"}},
       {"id": "p10-heap768", "connections": 20, "knobs": {"DATABASE_POOL_MAX": "10", "UV_THREADPOOL_SIZE": "4", "NODE_OPTIONS": "--max-old-space-size=768"}},
-      {"id": "p10-uv8", "connections": 20, "knobs": {"DATABASE_POOL_MAX": "10", "UV_THREADPOOL_SIZE": "8"}},
-      {"id": "w3-p10", "connections": 30, "knobs": {"DATABASE_POOL_MAX": "10", "UV_THREADPOOL_SIZE": "4", "WEB_CONCURRENCY": "3"}}
+      {"id": "p10-uv8", "connections": 20, "knobs": {"DATABASE_POOL_MAX": "10", "UV_THREADPOOL_SIZE": "8"}}
     ]
   },
   "winner": null,
