@@ -23,7 +23,7 @@
       {"id": "t3", "connections": 6, "knobs": {"RAILS_MAX_THREADS": "3"}},
       {"id": "t5", "connections": 10, "knobs": {"RAILS_MAX_THREADS": "5"}},
       {"id": "t16", "connections": 32, "knobs": {"RAILS_MAX_THREADS": "16"}},
-      {"id": "t5-narenas2", "connections": 10, "knobs": {"RAILS_MAX_THREADS": "5", "MALLOC_CONF": "narenas:2"}}
+      {"id": "t5_narenas2", "connections": 10, "knobs": {"RAILS_MAX_THREADS": "5", "MALLOC_CONF": "narenas:2"}}
     ]
   },
   "winner": null, "prewarm": ["notes", "sessions", "users"], "labels": [],

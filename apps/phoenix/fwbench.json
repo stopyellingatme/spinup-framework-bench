@@ -81,7 +81,7 @@
         }
       },
       {
-        "id": "p10-sbwt-none",
+        "id": "p10_sbwt_none",
         "connections": 10,
         "knobs": {
           "POOL_SIZE": "10",
@@ -89,7 +89,7 @@
         }
       },
       {
-        "id": "p10-aobf",
+        "id": "p10_aobf",
         "connections": 10,
         "knobs": {
           "POOL_SIZE": "10",
@@ -127,7 +127,7 @@
         }
       },
       {
-        "id": "p10-sbwt-none",
+        "id": "p10_sbwt_none",
         "connections": 10,
         "knobs": {
           "POOL_SIZE": "10",
@@ -135,7 +135,7 @@
         }
       },
       {
-        "id": "p10-aobf",
+        "id": "p10_aobf",
         "connections": 10,
         "knobs": {
           "POOL_SIZE": "10",

@@ -94,7 +94,7 @@
         }
       },
       {
-        "id": "w2-maxreq-high",
+        "id": "w2_maxreq_high",
         "connections": 2,
         "knobs": {
           "OCTANE_WORKERS": "2",
@@ -102,7 +102,7 @@
         }
       },
       {
-        "id": "w2-mem256",
+        "id": "w2_mem256",
         "connections": 2,
         "knobs": {
           "OCTANE_WORKERS": "2",
@@ -140,7 +140,7 @@
         }
       },
       {
-        "id": "w4-maxreq-high",
+        "id": "w4_maxreq_high",
         "connections": 4,
         "knobs": {
           "OCTANE_WORKERS": "4",
@@ -148,7 +148,7 @@
         }
       },
       {
-        "id": "w4-mem256",
+        "id": "w4_mem256",
         "connections": 4,
         "knobs": {
           "OCTANE_WORKERS": "4",

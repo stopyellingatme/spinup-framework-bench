@@ -94,7 +94,7 @@
         }
       },
       {
-        "id": "c16-idle2",
+        "id": "c16_idle2",
         "connections": 16,
         "knobs": {
           "DATABASE_POOL": "16",
@@ -144,7 +144,7 @@
         }
       },
       {
-        "id": "c24-idle2",
+        "id": "c24_idle2",
         "connections": 24,
         "knobs": {
           "DATABASE_POOL": "24",

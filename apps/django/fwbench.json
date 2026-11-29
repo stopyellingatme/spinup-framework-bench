@@ -55,7 +55,7 @@
   "sweep": {
     "1": [
       {
-        "id": "t4-p4",
+        "id": "t4_p4",
         "connections": 4,
         "knobs": {
           "GUNICORN_THREADS": "4",
@@ -63,7 +63,7 @@
         }
       },
       {
-        "id": "t8-p8",
+        "id": "t8_p8",
         "connections": 8,
         "knobs": {
           "GUNICORN_THREADS": "8",
@@ -71,7 +71,7 @@
         }
       },
       {
-        "id": "t16-p16",
+        "id": "t16_p16",
         "connections": 16,
         "knobs": {
           "GUNICORN_THREADS": "16",
@@ -79,7 +79,7 @@
         }
       },
       {
-        "id": "t16-p8",
+        "id": "t16_p8",
         "connections": 8,
         "knobs": {
           "GUNICORN_THREADS": "16",
@@ -87,7 +87,7 @@
         }
       },
       {
-        "id": "w2-t8-p8",
+        "id": "w2_t8_p8",
         "connections": 16,
         "knobs": {
           "GUNICORN_THREADS": "8",
@@ -96,7 +96,7 @@
         }
       },
       {
-        "id": "w3-t8-p8",
+        "id": "w3_t8_p8",
         "connections": 24,
         "knobs": {
           "GUNICORN_THREADS": "8",
@@ -107,7 +107,7 @@
     ],
     "2": [
       {
-        "id": "t4-p4",
+        "id": "t4_p4",
         "connections": 8,
         "knobs": {
           "GUNICORN_THREADS": "4",
@@ -115,7 +115,7 @@
         }
       },
       {
-        "id": "t8-p8",
+        "id": "t8_p8",
         "connections": 16,
         "knobs": {
           "GUNICORN_THREADS": "8",
@@ -123,7 +123,7 @@
         }
       },
       {
-        "id": "t16-p16",
+        "id": "t16_p16",
         "connections": 32,
         "knobs": {
           "GUNICORN_THREADS": "16",
@@ -131,7 +131,7 @@
         }
       },
       {
-        "id": "t16-p8",
+        "id": "t16_p8",
         "connections": 16,
         "knobs": {
           "GUNICORN_THREADS": "16",
@@ -139,7 +139,7 @@
         }
       },
       {
-        "id": "w3-t8-p8",
+        "id": "w3_t8_p8",
         "connections": 24,
         "knobs": {
           "GUNICORN_THREADS": "8",
@@ -148,7 +148,7 @@
         }
       },
       {
-        "id": "w5-t8-p8",
+        "id": "w5_t8_p8",
         "connections": 40,
         "knobs": {
           "GUNICORN_THREADS": "8",

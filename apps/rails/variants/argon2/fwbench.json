@@ -96,7 +96,7 @@
         }
       },
       {
-        "id": "t5-narenas2",
+        "id": "t5_narenas2",
         "connections": 10,
         "knobs": {
           "RAILS_MAX_THREADS": "5",
