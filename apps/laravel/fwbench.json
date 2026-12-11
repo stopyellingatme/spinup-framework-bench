@@ -157,7 +157,7 @@
       }
     ]
   },
-  "winner": null,
+  "winner": {"1": {"point": "w8", "score": 192, "saturation": 241}, "2": {"point": "w16", "score": 376, "saturation": 471}},
   "prewarm": [
     "notes",
     "sessions",

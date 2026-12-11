@@ -158,7 +158,7 @@
       }
     ]
   },
-  "winner": null,
+  "winner": {"1": {"point": "t16_p8", "score": 566, "saturation": 709}, "2": {"point": "t4_p4", "score": 1121, "saturation": 1402}},
   "prewarm": [
     "notes",
     "django_session",

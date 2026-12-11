@@ -144,7 +144,7 @@
       }
     ]
   },
-  "winner": null,
+  "winner": {"1": {"point": "p20", "score": 2143, "saturation": 2679}, "2": {"point": "p20", "score": 4040, "saturation": 5051}},
   "prewarm": [
     "notes",
     "users_tokens",
