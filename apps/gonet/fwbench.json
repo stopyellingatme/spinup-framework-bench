@@ -41,7 +41,7 @@
   },
   "winner": null,
   "prewarm": ["notes", "sessions", "users"],
-  "labels": ["Control (hand-written)"],
+  "labels": ["Control (hand-written)", "no sweep (control)"],
   "hash": {"library": "golang.org/x/crypto/argon2 v0.59.0", "backend": "pure Go (assembly paths differ by architecture)", "params": "argon2id m=65536 t=3 p=4"},
   "middleware": "none (net/http ServeMux with method patterns, ReadHeaderTimeout 10s, IdleTimeout 120s)",
   "config_sheet": "CONFIG.md",

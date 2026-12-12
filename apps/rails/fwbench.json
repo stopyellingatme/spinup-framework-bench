@@ -26,7 +26,7 @@
       {"id": "t5_narenas2", "connections": 10, "knobs": {"RAILS_MAX_THREADS": "5", "MALLOC_CONF": "narenas:2"}}
     ]
   },
-  "winner": null, "prewarm": ["notes", "sessions", "users"], "labels": [],
+  "winner": {"1": {"point": "t3", "score": 428, "saturation": 536}, "2": {"point": "t3", "score": 944, "saturation": 1180}}, "prewarm": ["notes", "sessions", "users"], "labels": [],
   "hash": {"library": "bcrypt 3.1.22 (has_secure_password)", "backend": "bcrypt gem C extension (OpenBSD bcrypt)", "params": "cost 12 (BCrypt::Engine default outside tests)"},
   "middleware": "Rails 8.1 production stack: Rack::Sendfile, ActionDispatch::Static, ActionDispatch::Executor, Rack::Runtime, Rack::MethodOverride, ActionDispatch::RequestId, ActionDispatch::RemoteIp, Rails::Rack::SilenceRequest, Rails::Rack::Logger, ActionDispatch::ShowExceptions, ActionDispatch::DebugExceptions, ActionDispatch::Callbacks, ActionDispatch::Cookies, ActionDispatch::Session::CookieStore, ActionDispatch::Flash, ActionDispatch::ContentSecurityPolicy::Middleware, Rack::Head, Rack::ConditionalGet, Rack::ETag, Rack::TempfileReaper; controller: Authentication concern, allow_browser :modern, forgery protection",
   "config_sheet": "CONFIG.md", "verified": false
